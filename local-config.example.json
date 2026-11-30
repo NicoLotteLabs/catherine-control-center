@@ -1,0 +1,7 @@
+{
+  "adb_path": "adb",
+  "adb_serial": "",
+  "support_email": "support@example.invalid",
+  "ollama_model": "qwen3:1.7b",
+  "enable_live_sms": false
+}

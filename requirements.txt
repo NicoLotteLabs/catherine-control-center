@@ -1,0 +1,5 @@
+requests
+pywin32
+google-api-python-client
+google-auth
+google-auth-oauthlib
