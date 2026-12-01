@@ -10,7 +10,7 @@ import catherine_roles as roles
 class Center:
     def __init__(self,root):
         self.root=root;self.events=queue.Queue();self.generation=0;self.unlocked=False
-        root.title('Catherine Control Center V1.2 | NicoLotte Labs')
+        root.title('Catherine Control Center V1.4.0 | NicoLotte Labs')
         root.geometry('1100x720');root.minsize(760,560);root.configure(bg='#10151f')
         style=ttk.Style(root);style.theme_use('clam')
         bg='#151c29';panel='#1c2535';fg='#edf2fb';muted='#a9b8cb';accent='#51c8b7'
@@ -45,7 +45,7 @@ class Center:
         self.clock=ttk.Label(top,text='Verrouille');self.clock.pack(side='right',padx=12)
         ttk.Button(top,text='Verrouiller',command=self.lock).pack(side='right')
         self.body=ttk.Frame(root,padding=12);self.body.pack(fill='both',expand=True)
-        self.status=tk.StringVar(value='Administration locale - V1.2')
+        self.status=tk.StringVar(value='Administration locale - V1.4.0')
         ttk.Label(root,textvariable=self.status,relief='sunken',padding=5).pack(fill='x',side='bottom')
         self.lock();self.poll_id=root.after(200,self.poll)
         root.protocol('WM_DELETE_WINDOW',self.close)
@@ -220,9 +220,16 @@ class Center:
             self.async_run(lambda:cfg.journal(kind,selected_days),lambda x:self.fill(tree,x))
         ttk.Button(row,text='Actualiser',command=refresh).pack(side='left',padx=10)
     def calls(self,f):
-        self.heading(f,'Journal telephonique','Lecture du journal Android : entrants, sortants, manques, durees. Aucun appel declenche.')
-        self.journal_tab(f,'calls')
+        import catherine_communication_journal as journal
+        journal.journal_ui(self,f,'calls')
     def mail(self,f):
+        import catherine_communication_journal as journal
+        tabs=ttk.Notebook(f);tabs.pack(fill='both',expand=True)
+        inbox=ttk.Frame(tabs,padding=6);tabs.add(inbox,text='Journal des mails')
+        journal.journal_ui(self,inbox,'mail')
+        rules=ttk.Frame(tabs,padding=6);tabs.add(rules,text='Regles et modeles')
+        self.mail_rules(rules)
+    def mail_rules(self,f):
         self.heading(f,'Mails : configuration de tri','Le modele propose des brouillons uniquement. Aucun envoi automatique de mail.')
         s=cfg.settings();widgets={}
         for key,label,height in [('mail_rules','Consignes supplementaires de tri',3),('mail_template','Modele fixe facultatif (si reponse necessaire)',2),('mail_signature','Signature des propositions',2)]:
